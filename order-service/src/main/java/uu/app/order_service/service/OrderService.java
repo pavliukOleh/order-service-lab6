@@ -1,11 +1,12 @@
 package uu.app.order_service.service;
 
+import jakarta.servlet.http.HttpServletRequest;
+import org.springframework.stereotype.Service;
 import uu.app.order_service.dto.UserDTO;
 import uu.app.order_service.entity.OrderEntity;
 import uu.app.order_service.repository.OrderRepository;
 
-import jakarta.servlet.http.HttpServletRequest;
-import org.springframework.stereotype.Service;
+import java.util.List;
 
 @Service
 public class OrderService {
@@ -25,5 +26,9 @@ public class OrderService {
             throw new RuntimeException("User not found");
         }
         return orderRepository.save(order);
+    }
+
+    public List<OrderEntity> getAllOrders() {
+        return orderRepository.findAll();
     }
 }
